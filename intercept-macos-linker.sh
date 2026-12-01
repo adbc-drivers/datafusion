@@ -14,6 +14,20 @@
 # limitations under the License.
 
 main() {
+    local output=""
+    local previous=""
+    for arg in "$@"; do
+        if [[ "${previous}" == -o ]]; then
+            output="${arg##*/}"
+        fi
+        previous="${arg}"
+    done
+
+    # Dependencies need their own exports when Cargo builds their shared libraries.
+    if [[ "${output}" != libadbc_driver_datafusion.dylib ]]; then
+        exec cc "$@"
+    fi
+
     # Rust always marks no_mangle symbols as public. On macOS, rustc passes
     # those symbols to the linker in an exported symbols list. The BLAKE3
     # crate happens to have such a symbol on aarch64, so filter it from the
