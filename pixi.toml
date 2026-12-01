@@ -34,19 +34,22 @@ python = ">=3.14.3,<3.15"
 
 [pypi-dependencies]
 adbc-drivers-dev = { git = "https://github.com/adbc-drivers/dev" }
-duckdb = ">=2,<3"
 
 [target.linux-64.pypi-dependencies]
 adbc-drivers-validation = { git = "https://github.com/adbc-drivers/validation" }
+duckdb = ">=2,<3"
 
 [target.osx-arm64.pypi-dependencies]
 adbc-drivers-validation = { git = "https://github.com/adbc-drivers/validation" }
+duckdb = ">=2,<3"
 
 [target.win-64.pypi-dependencies]
 adbc-drivers-validation = { git = "https://github.com/adbc-drivers/validation" }
+duckdb = ">=2,<3"
 
 [target.linux-aarch64.pypi-dependencies]
 adbc-drivers-validation = { git = "https://github.com/adbc-drivers/validation" }
+duckdb = ">=2,<3"
 
 # We only support make and ci/test_package.py, not validation (as PyArrow is not available)
 [target.win-arm64.pypi-dependencies]
