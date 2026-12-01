@@ -31,7 +31,7 @@ main() {
         if [[ -n "${exported_symbols_list}" ]]; then
             local scratch
             scratch=$(mktemp)
-            grep -v 'blake3_' "${exported_symbols_list}" > "${scratch}" || true
+            grep -v -E '^(blake3|crc)_' "${exported_symbols_list}" > "${scratch}" || true
             mv "${scratch}" "${exported_symbols_list}"
         fi
 
