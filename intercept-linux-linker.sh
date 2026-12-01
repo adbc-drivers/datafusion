@@ -26,7 +26,7 @@ main() {
         if [[ "${args[$i]}" == -Wl,--version-script=* ]]; then
             local -r version_script="${args[$i]#*=}"
             local -r scratch=$(mktemp)
-            cat "${version_script}" | grep -v -E '^(blake3|crc)_' > "${scratch}"
+            grep -v -E '^[[:space:]]*(blake3_|crc_fast_)' "${version_script}" > "${scratch}"
             mv "${scratch}" "${version_script}"
         fi
     done
