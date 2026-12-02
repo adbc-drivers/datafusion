@@ -25,4 +25,4 @@ GH_TOKEN = { secret = "GITHUB_TOKEN", contexts = ["build:test", "build:release"]
 
 [validation.extra-pypi-dependencies]
 # for ci/test_package.py (PyArrow isn't available on win-arm64)
-duckdb = ">=2,<3"
+duckdb = { version = ">=2,<3", test-packages = true }

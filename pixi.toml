@@ -55,3 +55,4 @@ duckdb = ">=2,<3"
 [target.win-arm64.pypi-dependencies]
 adbc-driver-manager = ">=1.13.0"
 pytest = ">=9.2,<10"
+duckdb = ">=2,<3"

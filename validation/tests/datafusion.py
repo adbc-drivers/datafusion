@@ -23,8 +23,8 @@ class DataFusionQuirks(model.DriverQuirks):
     driver = "adbc_driver_datafusion"
     driver_name = "ADBC Driver Foundry Driver for Apache DataFusion"
     vendor_name = "Apache DataFusion"
-    vendor_version = "55.3.0"
-    short_version = "55"
+    vendor_version = "56.0.0"
+    short_version = "56"
     features = model.DriverFeatures(
         statement_bind=True,
         statement_get_parameter_schema=True,

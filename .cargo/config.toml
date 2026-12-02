@@ -12,6 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+[target.x86_64-unknown-linux-gnu]
+linker = "./intercept-linux-linker.sh"
+
 [target.aarch64-unknown-linux-gnu]
 linker = "./intercept-linux-linker.sh"
 

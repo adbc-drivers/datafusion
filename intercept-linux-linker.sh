@@ -14,6 +14,20 @@
 # limitations under the License.
 
 main() {
+    local output=""
+    local previous=""
+    for arg in "$@"; do
+        if [[ "${previous}" == -o ]]; then
+            output="${arg##*/}"
+        fi
+        previous="${arg}"
+    done
+
+    # Dependencies need their own exports when Cargo builds their shared libraries.
+    if [[ "${output}" != libadbc_driver_datafusion.so ]]; then
+        exec cc "$@"
+    fi
+
     local args=("$@")
 
     # Rust always marks no_mangle symbols as public. The BLAKE3 crate happens
@@ -26,7 +40,7 @@ main() {
         if [[ "${args[$i]}" == -Wl,--version-script=* ]]; then
             local -r version_script="${args[$i]#*=}"
             local -r scratch=$(mktemp)
-            cat "${version_script}" | grep -v 'blake3_' > "${scratch}"
+            grep -v -E '^[[:space:]]*(blake3_|crc_fast_)' "${version_script}" > "${scratch}"
             mv "${scratch}" "${version_script}"
         fi
     done
