@@ -61,7 +61,12 @@ main() {
             ;;
     esac
 
-    unzip protoc.zip -d "${dest}"
+    if [[ "${platform}" == "windows" ]]; then
+        mkdir -p "${dest}"
+        "$(cygpath -u "$SYSTEMROOT")/System32/tar.exe" -xf protoc.zip -C "${dest}"
+    else
+        unzip protoc.zip -d "${dest}"
+    fi
 
     if [[ "${platform}" == "linux" ]] && [[ "${config}" == "release" ]]; then
         # Path needs to be path inside the container
